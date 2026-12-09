@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mortgage Payment Calculator</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon32.png" alt="" width="24" height="24">
+  <h1>Mortgage Calculator</h1>
+</header>
+
+<main>
+<nav role="tablist" aria-label="Calculator type">
+  <button role="tab" id="tab-pay" aria-selected="true" aria-controls="panel-pay">Monthly payment</button>
+  <button role="tab" id="tab-aff" aria-selected="false" aria-controls="panel-aff" tabindex="-1">Affordability</button>
+</nav>
+
+<section id="panel-pay" role="tabpanel" aria-labelledby="tab-pay">
+  <div class="grid">
+    <label>Home price ($)<input id="p_price" type="number" min="0" step="1000" value="400000"></label>
+    <label>Down payment (%)<input id="p_down" type="number" min="0" max="100" step="0.5" value="10"></label>
+    <label>Interest rate (%)<input id="p_rate" type="number" min="0" max="30" step="0.125" value="6.5"></label>
+    <label>Loan term
+      <select id="p_term"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select>
+    </label>
+    <label>Property tax (% / yr)<input id="p_tax" type="number" min="0" max="10" step="0.01" value="1.1"></label>
+    <label>Insurance ($ / yr)<input id="p_ins" type="number" min="0" step="50" value="1800"></label>
+    <label>HOA ($ / mo)<input id="p_hoa" type="number" min="0" step="10" value="0"></label>
+    <label>PMI rate (% / yr)<input id="p_pmi" type="number" min="0" max="5" step="0.05" value="0.8"></label>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="big"><span id="r_total">$0</span><small>/month</small></div>
+    <dl>
+      <dt>Principal &amp; interest</dt><dd id="r_pi"></dd>
+      <dt>Property tax</dt><dd id="r_tax"></dd>
+      <dt>Home insurance</dt><dd id="r_ins"></dd>
+      <dt>PMI</dt><dd id="r_pmi"></dd>
+      <dt>HOA</dt><dd id="r_hoa"></dd>
+      <dt>Loan amount</dt><dd id="r_loan"></dd>
+      <dt>Total interest</dt><dd id="r_int"></dd>
+    </dl>
+    <p class="note" id="r_note"></p>
+  </div>
+</section>
+
+<section id="panel-aff" role="tabpanel" aria-labelledby="tab-aff" hidden>
+  <div class="grid">
+    <label>Annual income ($)<input id="a_inc" type="number" min="0" step="1000" value="90000"></label>
+    <label>Monthly debts ($)<input id="a_debt" type="number" min="0" step="25" value="400"></label>
+    <label>Down payment ($)<input id="a_down" type="number" min="0" step="1000" value="30000"></label>
+    <label>Interest rate (%)<input id="a_rate" type="number" min="0" max="30" step="0.125" value="6.5"></label>
+    <label>Property tax (% / yr)<input id="a_tax" type="number" min="0" max="10" step="0.01" value="1.1"></label>
+    <label>Insurance ($ / yr)<input id="a_ins" type="number" min="0" step="50" value="1800"></label>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="big"><span id="ra_price">$0</span><small>comfortable price</small></div>
+    <dl>
+      <dt>Max housing payment (28/36)</dt><dd id="ra_cap"></dd>
+      <dt>Loan amount</dt><dd id="ra_loan"></dd>
+      <dt>Stretch price (43% DTI)</dt><dd id="ra_stretch"></dd>
+    </dl>
+    <p class="note" id="ra_note">30-year fixed loan. PMI at 0.8% a year is included when the down payment is under 20%.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a id="more" href="https://mortgagesmarttools.com/?utm_source=chrome_extension&amp;utm_medium=popup&amp;utm_campaign=calc" target="_blank" rel="noopener">Full calculator with state &amp; county tax rates &rarr;</a>
+  <p>Estimates only, not financial advice. By MortgageSmartTools.com</p>
+</footer>
+<script src="popup.js"></script>
+</body>
+</html>
