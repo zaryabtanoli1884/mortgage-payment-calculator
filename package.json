@@ -1,0 +1,10 @@
+{
+  "name": "mortgage-payment-calculator",
+  "version": "1.0.0",
+  "description": "Mortgage payment, PITI, PMI, amortization and affordability math, plus a Chrome/Edge extension",
+  "main": "lib/mortgage.js",
+  "scripts": { "test": "node test/mortgage.test.js" },
+  "keywords": ["mortgage", "calculator", "amortization", "pmi", "affordability", "chrome-extension"],
+  "homepage": "https://mortgagesmarttools.com/",
+  "license": "MIT"
+}
