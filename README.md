@@ -23,7 +23,7 @@ Built by [MortgageSmartTools.com](https://mortgagesmarttools.com/), which uses t
 
 ## Install the extension
 
-**From the store:** the Microsoft Edge Add-ons listing is in review; the link will be added here once it is live.
+**From the store:** [Get it on Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mortgage-payment-calculat/mfedhjbnhedbdlcccnefgfeaakhcbhjn) (works in Edge; Chrome version coming soon).
 
 **From source (Chrome, Edge, Brave and other Chromium browsers):**
 1. Download or clone this repository.
